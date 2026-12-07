@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WAI! What An Insight</title>
+<meta name="description" content="WAI! bir sosyal antropoloji pratiği: her türlü kalitatif araştırma, antropolojinin derinliğiyle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;900&family=Outfit:wght@400;700&display=swap">
+<style>
+/* Layout: full-bleed colour bands (siyah / mavi / pembe) taşıyan tek kolonlu hikâye; her bant içinde 12 kolonluk ızgara, aralarda i! desen şeritleri. */
+:root {
+  /* WAI! marka renkleri */
+  --lime: #E5FD76;
+  --blue: #0064D0;
+  --pink: #FFA0AC;
+  --black: #000000;
+  /* nötrler: lime'a hafif eğimli */
+  --paper: #F4F7E6;
+  --mute: #A7AC93;
+  --line: rgba(229, 253, 118, .22);
+
+  --f-display: "Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --orange: #F5AE66;
+  --f-body: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Azeret Mono", ui-monospace, Menlo, monospace;
+
+  --wrap: 1240px;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--black);
+  color: var(--paper);
+  font: 400 17px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--lime); color: var(--black); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.band { padding-block: clamp(72px, 10vw, 140px); }
+#fark { border-top: 1px solid var(--line); }
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-left: var(--gut);
+  padding-right: var(--gut-r);
+}
+.band--black { background: var(--black); color: var(--paper); }
+.band--blue  { background: var(--blue);  color: var(--lime); }
+.band--pink  { background: var(--pink);  color: var(--black); }
+
+.eyebrow {
+  font: 500 12px/1.2 var(--f-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h2 {
+  font: 900 clamp(32px, 5.2vw, 64px)/1.02 var(--f-display);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+p { margin: 0; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 60ch; }
+
+/* ---------- Wordmark ---------- */
+/* Resmi logo dosyaları:  (wai_kurumsal_kimlik) */
+.wm { display: inline-flex; text-decoration: none; }
+.wm img { display: block; height: 100%; width: auto; }
+.brand-logo { display: block; height: auto; max-width: 100%; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--black); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+.nav .wm { height: 28px; }
+.nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+.nav ul a { font: 500 13px/1 var(--f-mono); letter-spacing: .06em; text-decoration: none; color: var(--paper); white-space: nowrap; }
+.nav ul a:hover { color: var(--lime); }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 14px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase;
+  padding: 14px 20px; border: 2px solid currentColor; text-decoration: none;
+  background: transparent; color: inherit; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn--solid { background: var(--lime); color: var(--black); border-color: var(--lime); }
+.btn--solid:hover { background: var(--paper); border-color: var(--paper); }
+.btn--ghost:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
+.nav .btn { padding: 10px 14px; font-size: 12px; color: var(--lime); }
+@media (max-width: 1180px) { .nav ul { display: none; } }
+.nav-end { display: flex; align-items: center; gap: 12px; }
+.lang { display: flex; border: 1px solid var(--line); }
+.lang button { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; padding: 9px 10px; background: transparent; color: var(--mute); border: 0; cursor: pointer; }
+.lang button:hover { color: var(--paper); }
+.lang button[aria-pressed="true"] { background: var(--lime); color: var(--black); }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(56px, 8vw, 112px) clamp(56px, 7vw, 96px); position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 5vw, 72px); align-items: end; }
+.hero-copy { display: grid; gap: 32px; min-width: 0; }
+.hero .eyebrow { color: var(--lime); }
+.hero h1 {
+  font: 900 clamp(40px, 7.4vw, 104px)/.96 var(--f-display);
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.hero h1 span { color: var(--paper); display: block; }
+.hero .lede { color: var(--paper); }
+.hero .lede b { color: var(--lime); font-weight: 600; }
+.pitch { display: grid; gap: 16px; max-width: 62ch; }
+.kicker { font: 900 clamp(24px, 3vw, 38px)/1 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: var(--pink); }
+.frame { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; }
+.frame span { border: 1px solid var(--mute); color: var(--paper); padding: 8px 10px; }
+.frame i { font-style: normal; color: var(--mute); }
+.frame b { background: var(--lime); color: var(--black); padding: 9px 11px; font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero .btn--ghost { color: var(--paper); }
+.badge { width: clamp(160px, 20vw, 260px); height: auto; color: var(--lime); }
+.badge .spin { transform-origin: 50% 50%; animation: spin 26s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .badge .spin { animation: none; } }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .badge { order: -1; width: 112px; }
+}
+
+.brands { border-top: 1px solid var(--line); margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: baseline; }
+.brands small { font: 500 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); flex-basis: 100%; }
+.brands span { font: 900 clamp(18px, 2vw, 24px)/1 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; color: var(--paper); opacity: .9; }
+
+/* ---------- Pattern strip ---------- */
+.strip { height: 96px; background-color: var(--c-bg); background-size: 69px 85px; background-repeat: repeat-x; background-position: 0 6px; }
+.strip--pink { --c-bg: var(--pink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 170'%3E%3Cg fill='%23000'%3E%3Crect width='51' height='32'/%3E%3Cpath d='M10 44h31l10 108H0z'/%3E%3Cpath d='M69 0h51l-9 108H78z'/%3E%3Crect x='69' y='119' width='51' height='33'/%3E%3C/g%3E%3C/svg%3E"); }
+.strip--blue { --c-bg: var(--blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 170'%3E%3Cg fill='%23E5FD76'%3E%3Crect width='51' height='32'/%3E%3Cpath d='M10 44h31l10 108H0z'/%3E%3Cpath d='M69 0h51l-9 108H78z'/%3E%3Crect x='69' y='119' width='51' height='33'/%3E%3C/g%3E%3C/svg%3E"); }
+.strip--orange { --c-bg: var(--orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 170'%3E%3Cg fill='%230064D0'%3E%3Crect width='51' height='32'/%3E%3Cpath d='M10 44h31l10 108H0z'/%3E%3Cpath d='M69 0h51l-9 108H78z'/%3E%3Crect x='69' y='119' width='51' height='33'/%3E%3C/g%3E%3C/svg%3E"); }
+.strip--black { --c-bg: var(--black);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 170'%3E%3Cg fill='%23E5FD76'%3E%3Crect width='51' height='32'/%3E%3Cpath d='M10 44h31l10 108H0z'/%3E%3Cpath d='M69 0h51l-9 108H78z'/%3E%3Crect x='69' y='119' width='51' height='33'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ---------- Mesele (blue) ---------- */
+.problem .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.problem-copy { display: grid; gap: 28px; min-width: 0; }
+.problem .lede { color: var(--paper); }
+.problem .note { font: 500 14px/1.5 var(--f-mono); color: var(--pink); border-top: 2px solid var(--pink); padding-top: 16px; max-width: 46ch; }
+.dots { width: 100%; max-width: 380px; aspect-ratio: 120 / 152; justify-self: center; display: block; }
+@media (max-width: 860px) { .problem .wrap { grid-template-columns: 1fr; } .dots { max-width: 220px; } }
+
+/* ---------- Fark (black) ---------- */
+.diff .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
+.diff-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
+.diff-head h2 { color: var(--lime); }
+.diff-head .eyebrow { color: var(--lime); grid-column: 1 / -1; }
+@media (max-width: 860px) { .diff-head { grid-template-columns: 1fr; } }
+
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare-wrap { overflow-x: auto; }
+.compare th, .compare td { text-align: left; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare thead th { font: 500 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.compare thead th:last-child { color: var(--lime); }
+.compare tbody th { font: 500 13px/1.4 var(--f-mono); color: var(--mute); width: 18%; }
+.compare td:nth-child(2) { color: var(--mute); width: 34%; }
+.compare td:last-child { color: var(--paper); font-weight: 500; }
+.compare td:last-child::before { content: "→ "; color: var(--lime); font-family: var(--f-mono); }
+
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--line); border: 2px solid var(--line); }
+.twin > div { background: var(--black); padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; align-content: start; }
+.twin h3 { font: 900 22px/1.1 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; color: var(--lime); }
+.twin ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.twin li { font: 400 14px/1.45 var(--f-mono); color: var(--paper); display: flex; gap: 10px; }
+.twin li::before { content: "■"; color: var(--pink); font-size: 9px; line-height: 2.3; }
+.twin .x { grid-column: 1 / -1; background: var(--blue); color: var(--lime); }
+.twin .x p { font: 900 clamp(20px, 2.6vw, 30px)/1.15 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
+@media (max-width: 700px) { .twin { grid-template-columns: 1fr; } }
+
+.semio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
+.semio figure { margin: 0; display: grid; gap: 14px; justify-items: center; }
+.semio svg { width: clamp(72px, 9vw, 112px); height: auto; }
+.semio figcaption { font: 500 12px/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.semio-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; align-items: center; border-top: 1px solid var(--line); padding-top: clamp(40px, 5vw, 64px); }
+.semio-wrap p { color: var(--paper); max-width: 52ch; }
+.semio-wrap p b { color: var(--lime); font-weight: 600; }
+@media (max-width: 860px) { .semio-wrap { grid-template-columns: 1fr; } }
+
+/* ---------- Ne yapıyorum (pink) ---------- */
+.offer .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
+.offer-head { display: grid; gap: 24px; max-width: 900px; }
+.offer .lede { color: var(--black); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.card { padding: 24px 0 36px; display: grid; gap: 12px; align-content: start; border-top: 3px solid var(--black); }
+.card .tag { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; }
+.card h3 { font: 900 clamp(24px, 2.6vw, 34px)/1 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }
+.card p { max-width: 34ch; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .card { padding-bottom: 24px; } }
+
+.values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+.values > div { border-top: 2px solid var(--lime); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
+.values h3 { font: 900 clamp(24px, 2.4vw, 32px)/1 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: var(--lime); }
+.values p { color: var(--paper); font-size: 16px; max-width: 32ch; }
+@media (max-width: 900px) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
+@media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
+.offer .punch { font: 900 clamp(22px, 3vw, 38px)/1.08 var(--f-display); letter-spacing: -.035em; text-transform: uppercase; background: var(--black); color: var(--pink); padding: clamp(20px, 3vw, 36px); text-wrap: balance; }
+.offer .punch em { font-style: normal; color: var(--lime); }
+
+/* ---------- Yol (black) ---------- */
+.path .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
+.path h2 { color: var(--lime); }
+.path .eyebrow { color: var(--lime); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--line); padding: 20px 18px 8px 0; display: grid; gap: 10px; align-content: start; position: relative; }
+.steps li::before { content: "0" counter(s); font: 900 40px/1 var(--f-display); letter-spacing: -.04em; color: var(--mute); }
+.steps h3 { font: 600 16px/1.2 var(--f-mono); color: var(--paper); text-transform: uppercase; letter-spacing: .02em; }
+.steps p { font-size: 14.5px; line-height: 1.5; color: var(--mute); }
+.steps li.heart { border-top-color: var(--lime); }
+.steps li.heart::before { color: var(--lime); }
+.steps li.heart h3 { color: var(--lime); }
+.steps li.heart .flag { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; background: var(--pink); color: var(--black); padding: 5px 7px; justify-self: start; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
+@media (max-width: 560px)  { .steps { grid-template-columns: 1fr; } }
+.path .motto { font: 700 clamp(14px, 1.4vw, 17px)/1.6 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+
+/* ---------- İşler (blue) ---------- */
+.work .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
+.work-head { display: grid; gap: 24px; }
+.work-head .lede { color: var(--paper); }
+.work-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); }
+.work-col h3 { font: 500 12px/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--pink); padding-bottom: 14px; border-bottom: 2px solid var(--lime); }
+.case { display: grid; grid-template-columns: minmax(110px, 30%) minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid rgba(229,253,118,.3); }
+.case b { font: 900 18px/1.2 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; color: var(--lime); }
+.case p { color: var(--paper); font-size: 15.5px; line-height: 1.55; }
+.case p strong { color: var(--lime); font-weight: 600; }
+@media (max-width: 860px) { .work-cols { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .case { grid-template-columns: 1fr; } }
+.work .outro { font: 900 clamp(22px, 3vw, 36px)/1.1 var(--f-display); letter-spacing: -.035em; text-transform: uppercase; color: var(--lime); max-width: 24ch; }
+
+/* ---------- Kapanış (black) ---------- */
+.close .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
+.close .big { font: 900 clamp(36px, 7vw, 96px)/.98 var(--f-display); letter-spacing: -.045em; text-transform: uppercase; color: var(--paper); }
+.close .big span { display: block; }
+.close .big span:nth-child(2) { color: var(--pink); }
+.close .big span:nth-child(3) { color: var(--lime); }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; border-top: 1px solid var(--line); padding-top: 32px; }
+.contact .who { display: grid; gap: 6px; }
+.contact .who strong { font: 900 22px/1.1 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; color: var(--lime); }
+.contact .who span { font: 500 14px/1.4 var(--f-mono); color: var(--mute); }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mail code { font: 500 clamp(15px, 1.8vw, 20px)/1.2 var(--f-mono); color: var(--paper); user-select: all; padding: 14px 0; word-break: break-all; }
+.mail .btn { color: var(--lime); }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+
+/* ---------- Fotoğraf bantları ---------- */
+.photo-band { position: relative; background: var(--black); overflow: hidden; }
+.photo-band img { display: block; width: 100%; height: clamp(360px, 62vw, 760px); object-fit: cover; object-position: 40% 30%; filter: grayscale(1) contrast(1.08); }
+.photo-band .overlay { position: absolute; inset: auto 0 0 0; padding-block: 0 clamp(20px, 3vw, 40px); }
+.photo-band .brand-logo { width: clamp(200px, 42vw, 560px); height: auto; object-fit: contain; filter: none; }
+.credit { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 14px; font: 500 10px/1 var(--f-mono); letter-spacing: .08em; color: var(--paper); opacity: .7; text-decoration: none; }
+
+/* ---------- Yüzler ---------- */
+.faces .wrap { display: grid; gap: clamp(36px, 4vw, 56px); }
+.faces-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: end; }
+.faces-head .eyebrow { grid-column: 1 / -1; color: var(--lime); }
+.faces-head h2 { color: var(--lime); }
+@media (max-width: 860px) { .faces-head { grid-template-columns: 1fr; } }
+.face-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.face { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #111; max-width: 100%; }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); transition: filter .5s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.face:hover img { filter: grayscale(0) contrast(1); transform: scale(1.03); }
+.face figcaption { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px; align-items: center; font: 500 10.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.face figcaption span { background: var(--black); color: var(--paper); padding: 5px 6px; }
+.face figcaption b { background: var(--lime); color: var(--black); padding: 5px 6px; font-weight: 600; }
+.face:nth-child(3n) figcaption b { background: var(--pink); }
+.face-tile { aspect-ratio: 4 / 5; background: var(--orange); color: var(--black); padding: clamp(14px, 1.6vw, 22px); display: flex; flex-direction: column; justify-content: space-between; max-width: 100%; }
+.face-tile img { width: 46%; height: auto; display: block; }
+.face-tile p { font: 900 clamp(15px, 1.5vw, 21px)/1.08 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
+@media (max-width: 760px) { .face-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Saha (fotoğraf + panel) ---------- */
+.field { display: grid; grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); background: var(--black); position: relative; }
+.field-photo { position: relative; min-height: clamp(340px, 46vw, 640px); }
+.field-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 40%; filter: grayscale(1) contrast(1.1); }
+.field-panel { display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding-block: clamp(32px, 5vw, 64px); padding-left: clamp(24px, 4vw, 56px); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.field-panel p { font: 900 clamp(24px, 3vw, 40px)/1.05 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: var(--pink); text-wrap: balance; }
+.field-panel small { font: 400 15px/1.55 var(--f-body); color: var(--paper); max-width: 34ch; }
+.field-badge { position: absolute; left: 64%; top: clamp(24px, 4vw, 56px); transform: translateX(-50%); width: clamp(110px, 14vw, 190px); height: auto; }
+@media (max-width: 760px) {
+  .field { grid-template-columns: 1fr; }
+  .field-badge { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); transform: none; width: 96px; height: auto; }
+  .field-panel { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+}
+footer .credits { font: 400 11px/1.6 var(--f-mono); letter-spacing: .02em; opacity: .8; }
+footer .credits a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--orange); color: var(--black); }
+footer .wrap { padding-block: clamp(40px, 6vw, 72px) 28px; display: grid; gap: 28px; }
+footer .brand-logo { width: clamp(220px, 44vw, 600px); }
+footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .06em; border-top: 2px solid var(--black); padding-top: 16px; }
+
+/* page-load: içerik görünür başlar, yalnızca hafif kayar */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .pitch, .hero .cta-row { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .pitch { animation-delay: .08s; }
+  .hero .cta-row { animation-delay: .16s; }
+  @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+}
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.whataninsight.com/">
+<meta property="og:title" content="WAI! What An Insight">
+<meta property="og:description" content="Veri bol. Anlam kıt. WAI! bir sosyal antropoloji pratiği: her türlü kalitatif araştırma, antropolojinin derinliğiyle.">
+<meta property="og:image" content="https://www.whataninsight.com/laugh-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.whataninsight.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ie" viewBox="0 0 120 152">
+      <rect width="51" height="32"/>
+      <path d="M10 44h31l10 108H0z"/>
+      <path d="M69 0h51l-9 108H78z"/>
+      <rect x="69" y="119" width="51" height="33"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wm" href="#top" aria-label="WAI! ana sayfa"><img src="wordmark-lime.png" alt="" width="640" height="237"></a>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#mesele">Bakış</a></li>
+        <li><a href="#yuzler">Sahadan</a></li>
+        <li><a href="#fark">Antropolojinin farkı</a></li>
+        <li><a href="#ne-yapiyorum">Ne yapıyorum</a></li>
+        <li><a href="#yol">Nasıl çalışırım</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" id="lang-tr" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--ghost" href="#iletisim">Konuşalım</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" lang="tr">
+
+  <!-- HERO -->
+  <section class="hero band--black">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Sosyal antropoloji pratiği</p>
+        <h1>Kültürü içeriden okurum. <span>Markanın yarınını insanın gerçeğinden kurarım.</span></h1>
+        <div class="pitch">
+          <p class="kicker">Veri bol. Anlam kıt.</p>
+          <p class="lede">WAI! bir sosyal antropoloji pratiği. Yapay zekâ çağında markaların masasına <b>insan zekâsını</b>, yani kültürü içeriden okuma becerisini getiriyorum. Her türlü kalitatif araştırmada ezberi bozar, yeni anlamı bulur ve onu markanın bir sonraki adımına çeviririm.</p>
+          <p class="frame" aria-label="Ezberden soruya, sorudan yeni anlama"><span>Ezber</span><i>→</i><span>Soru</span><i>→</i><b>Yeni anlam</b></p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn--solid" href="#iletisim">Projenizi konuşalım</a>
+          <a class="btn btn--ghost" href="#fark">Antropolojinin farkı</a>
+        </div>
+      </div>
+      <svg class="badge" viewBox="0 0 260 260" aria-hidden="true">
+        <g class="spin">
+          <defs><path id="ring" d="M130 130 m-104 0 a104 104 0 1 1 208 0 a104 104 0 1 1 -208 0"/></defs>
+          <text font-family="Azeret Mono, monospace" font-size="13" font-weight="500" letter-spacing="4.6" fill="currentColor"><textPath href="#ring">WHAT AN INSIGHT · SOSYAL ANTROPOLOJİ PRATİĞİ · </textPath></text>
+        </g>
+        <image href="amblem-lime.png" x="42" y="42" width="176" height="176"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="photo-band" aria-label="Kahkaha atan iki kişinin yakın plan portresi">
+    <img src="laugh-wide.jpg" alt="Siyah beyaz yakın plan: kahkaha atan genç bir kadın ve yanında kameraya bakan bir çocuk" width="1800" height="1100" fetchpriority="high">
+    <a class="credit" href="https://unsplash.com/photos/OLpMquhFVYU" target="_blank" rel="noopener">Foto: Mihaïl Zablodsky / Unsplash</a>
+    <div class="overlay">
+      <div class="wrap">
+        <img class="brand-logo" src="logo-lime.png" alt="WAI! What An Insight" width="1517" height="802">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MESELE -->
+  <section id="mesele" class="band band--blue problem">
+    <div class="wrap">
+      <div class="problem-copy">
+        <p class="eyebrow">Bakış</p>
+        <h2>Kültür gündelik anlarda yaşar.</h2>
+        <p class="lede">İnsan söyledikleri kadar yaşadıklarıyla da konuşur: bir mutfağın düzeninde, bir sabah ritüelinde, bir rafın önündeki kısa duraksamada. Herkesin baktığı ama kimsenin fark etmediği o anların peşindeyim. Sıradanlığın panzehiri orada saklı.</p>
+        <p class="note">Her nokta bir insan. Yakından kalabalık, uzaktan kültür.</p>
+      </div>
+      <canvas class="dots" id="dots" role="img" aria-label="Noktalardan oluşan i ve ünlem işareti; her nokta bir insanı temsil ediyor"></canvas>
+    </div>
+  </section>
+
+  <!-- YÜZLER -->
+  <section id="yuzler" class="band band--black faces">
+    <div class="wrap">
+      <div class="faces-head">
+        <p class="eyebrow">Sahadan</p>
+        <h2>İçgörü bir yüz ifadesinde başlar.</h2>
+        <p class="lede">Bir kahkaha, bir şüphe, bir an duraksama. İnsanın anlarına yakından bakar, onları kültürün geniş resmine yerleştirir ve markanın diline çeviririm.</p>
+      </div>
+      <div class="face-grid">
+        <figure class="face"><img src="joy.jpg" alt="Rüzgârda saçları yüzüne gelmiş, gülen bir kadın" loading="lazy" width="800" height="1000"><figcaption><span>Kod 01</span><b>Neşe</b></figcaption></figure>
+        <figure class="face"><img src="doubt.jpg" alt="Kaşlarını hafifçe kaldırmış, şüpheyle bakan bir çocuk" loading="lazy" width="800" height="1000"><figcaption><span>Kod 02</span><b>Şüphe</b></figcaption></figure>
+        <figure class="face"><img src="calm.jpg" alt="Gözleri kapalı, sakin yüzlü yaşlı bir kadın" loading="lazy" width="800" height="1000"><figcaption><span>Kod 03</span><b>Huzur</b></figcaption></figure>
+        <figure class="face"><img src="cap.jpg" alt="Kasketli, takım elbiseli yaşlı bir adam kameraya bakıyor" loading="lazy" width="800" height="1000"><figcaption><span>Kod 04</span><b>Merak</b></figcaption></figure>
+        <div class="face-tile">
+          <img src="amblem-black.png" alt="" width="815" height="815" loading="lazy">
+          <p>Yakından kalabalık. Uzaktan kültür.</p>
+        </div>
+        <figure class="face"><img src="shy.jpg" alt="Başını eğmiş, utangaç gülümseyen bir kadın" loading="lazy" width="800" height="1000"><figcaption><span>Kod 05</span><b>Utangaçlık</b></figcaption></figure>
+        <figure class="face"><img src="gaze.jpg" alt="Dağınık saçlı, kameraya dikkatle bakan bir kız çocuğu" loading="lazy" width="800" height="1000"><figcaption><span>Kod 06</span><b>Dikkat</b></figcaption></figure>
+        <figure class="face"><img src="skeptic.jpg" alt="Gözlerini kısmış, temkinli bakan orta yaşlı bir adam" loading="lazy" width="800" height="1000"><figcaption><span>Kod 07</span><b>Temkin</b></figcaption></figure>
+        <figure class="face"><img src="grin.jpg" alt="Gözlerini kısarak kocaman gülen genç bir kadın" loading="lazy" width="800" height="1000"><figcaption><span>Kod 08</span><b>Coşku</b></figcaption></figure>
+        <figure class="face"><img src="elder.jpg" alt="Beyaz sakallı, sıcak gülümseyen yaşlı bir adam" loading="lazy" width="800" height="1000"><figcaption><span>Kod 09</span><b>Sıcaklık</b></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ANTROPOLOJİNİN FARKI -->
+  <section id="fark" class="band band--black diff">
+    <div class="wrap">
+      <div class="diff-head">
+        <p class="eyebrow">Antropolojinin farkı</p>
+        <h2>Her araştırmaya daha derin bir bakış.</h2>
+        <p class="lede">Etnografi, ev ziyareti, derinlemesine görüşme ya da odak grup. Hangi yöntemle çalışırsak çalışalım, sosyal antropoloji araştırmaya dört şey katar.</p>
+      </div>
+
+      <div class="values">
+        <div><h3>Bağlam</h3><p>İnsanı tek başına ele almam. Evi, ailesi, çevresi ve ritüelleriyle birlikte anlarım.</p></div>
+        <div><h3>Katılım</h3><p>Sahada, katılarak gözlemlerim. İnsanlar kendi alanlarında, kendi dilleriyle konuşur.</p></div>
+        <div><h3>Anlam</h3><p>Söylenenin ve yapılanın altındaki kültürel kodları semiyotikle okur ve açarım.</p></div>
+        <div><h3>Yön</h3><p>İçgörüyü markanın atabileceği somut bir adıma, bir sonraki karara çeviririm.</p></div>
+      </div>
+
+      <div class="twin">
+        <div class="x"><p>Her türlü kalitatif araştırma. Antropolojinin derinliğiyle.</p></div>
+      </div>
+
+      <div class="semio-wrap">
+        <p><b>Semiyotik benim büyütecim.</b> Bir inovasyon alanını en temel parçalarına ayırırım: içerik, renk, doku, aroma, tat, format. Sonra bu parçaların komşu alanlarda nasıl değiştiğine bakar, taze anlamı markanın alanına taşırım.</p>
+        <div class="semio">
+          <figure>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#F4F7E6" stroke-width="12"/></svg>
+            <figcaption>Ezber</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M83 30 A38 38 0 1 0 83 70" fill="none" stroke="#FFA0AC" stroke-width="12"/></svg>
+            <figcaption>Soru</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 100 100" fill="#E5FD76" aria-hidden="true">
+              <rect x="10" y="22" width="22" height="8" transform="rotate(25 21 26)"/>
+              <rect x="56" y="10" width="8" height="24" transform="rotate(-30 60 22)"/>
+              <rect x="12" y="52" width="26" height="8" transform="rotate(-3 25 56)"/>
+              <rect x="40" y="58" width="20" height="8" transform="rotate(28 50 62)"/>
+              <rect x="64" y="46" width="8" height="22" transform="rotate(38 68 57)"/>
+              <rect x="78" y="40" width="16" height="8" transform="rotate(15 86 44)"/>
+              <rect x="16" y="66" width="8" height="22" transform="rotate(8 20 77)"/>
+            </svg>
+            <figcaption>Yeni anlam</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NE YAPIYORUM -->
+  <section id="ne-yapiyorum" class="band band--pink offer">
+    <div class="wrap">
+      <div class="offer-head">
+        <p class="eyebrow">Ne yapıyorum</p>
+        <h2>Markaların ihtiyaç duyduğu her türlü kalitatif araştırma.</h2>
+        <p class="lede">Her projede doğrudan benimle çalışırsınız. Soruyu birlikte kurar, sahaya kendim çıkar, analizi ve sunumu kendim yaparım.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">İnsanın kendi alanında</span>
+          <h3>Etnografi</h3>
+          <p>Ev ziyaretleri, alışveriş eşlikleri ve katılımlı gözlemle gündelik hayatın içinden okuma.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Bire bir ve grupla</span>
+          <h3>Görüşmeler</h3>
+          <p>Derinlemesine görüşmeler ve odak gruplar; antropolojik bir soru çerçevesiyle kurulmuş, derinleşen sohbetler.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Kodları açmak</span>
+          <h3>Kültürel analiz</h3>
+          <p>Semiyotik ve kültürel analizle bir kategorinin, bir dilin, bir görselin taşıdığı anlamları çözme.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Söylem ve iddia</span>
+          <h3>Marka ve iletişim</h3>
+          <p>Marka iddiasının kültürde nasıl karşılık bulduğunu anlama; söylem, isim ve ambalaj kararlarına yön verme.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Değişimi okumak</span>
+          <h3>Kültürel bağlam</h3>
+          <p>Bir alanı saran kültürel kaymaları ve trendleri anlayıp markanın bugününe bağlama.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Kültürden fırsata</span>
+          <h3>İnovasyon</h3>
+          <p>İnsanın gerçeğinden doğan başlangıç noktaları, ürün fikirleri ve markayla birlikte yürüttüğüm atölyeler.</p>
+        </article>
+      </div>
+      <p class="punch">Derdim yalnızca neyi değil, <em>nasıl yapacağımız.</em></p>
+    </div>
+  </section>
+
+  <!-- YOL -->
+  <section id="yol" class="band band--black path">
+    <div class="wrap">
+      <div style="display:grid;gap:24px">
+        <p class="eyebrow">Nasıl çalışırım</p>
+        <h2>Sorudan sahaya, sahadan karara.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Soruyu kurarız</h3><p>Araştırmanın hangi kararı besleyeceğini birlikte netleştiririz.</p></li>
+        <li class="heart"><h3>İnsanın yanına gideriz</h3><span class="flag">İşin kalbi</span><p>Evde, sokakta, masada; insanlarla kendi ortamlarında buluşuruz.</p></li>
+        <li><h3>Anlamı çözeriz</h3><p>Gördüklerimizi kültürel analiz ve semiyotikle yorumlarız.</p></li>
+        <li><h3>Markaya taşırız</h3><p>İçgörüyü ekiple paylaşır, uygulanabilir adımlara çeviririz.</p></li>
+      </ol>
+      <p class="motto">SOKAKTA BAŞLAR · İNSANDA DERİNLEŞİR · MARKANIN BİR SONRAKİ ADIMINDA KARŞILIK BULUR</p>
+    </div>
+  </section>
+
+  <!-- SAHA -->
+  <section class="field" aria-label="Sahadan bir an">
+    <div class="field-photo">
+      <img src="craft-wide.jpg" alt="Loş bir atölyede başını eğmiş, işine odaklanmış gri sakallı bir usta" loading="lazy" width="1800" height="1100">
+      <a class="credit" href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener" style="left:max(16px, env(safe-area-inset-left, 0px));right:auto">Foto: Filipp Romanovski / Unsplash</a>
+    </div>
+    <div class="field-panel">
+      <p>Gündelik anlar, markanın yarını.</p>
+      <small>Bir ustanın tezgâhı, bir mutfağın rafı, bir sabah ritüeli. İnsanı anlamanın yolu onun gündelik dünyasından geçer.</small>
+    </div>
+    <img class="field-badge" src="amblem-white.png" alt="" width="815" height="815" loading="lazy">
+  </section>
+
+  <!-- KAPANIŞ -->
+  <section id="iletisim" class="band band--black close">
+    <div class="wrap">
+      <p class="big"><span>Sokakta başlar.</span><span>İnsanda derinleşir.</span><span>Markada karşılık bulur.</span></p>
+      <div class="contact">
+        <div class="who">
+          <strong>Evrim Gurur</strong>
+          <span>Sosyal Antropolog · Kurucu, WAI!</span>
+        </div>
+        <div class="mail">
+          <code id="mail">evrim.gurur@whataninsight.com</code>
+          <button class="btn btn--ghost" id="copy" type="button">E-postayı kopyala</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="brand-logo" src="logo-black.png" alt="WAI! What An Insight" width="1517" height="802" loading="lazy">
+    <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/OLpMquhFVYU" target="_blank" rel="noopener">Mihaïl Zablodsky</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
+    <div class="meta"><span>Yaşam içgörüsünden geleceğe.</span><span>www.whataninsight.com</span><span>© 2026 WAI!</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Dil: TR metinler HTML'de, EN karşılıkları burada (seçici → sıradaki her eşleşme için metin)
+  const EN = [
+    ['.nav ul a', ['Perspective', 'In the field', 'The anthropology difference', 'What I do', 'How I work']],
+    ['.nav .btn', ["Let's talk"]],
+    ['.hero .eyebrow', ['A social anthropology practice']],
+    ['.hero h1', ['I read culture from the inside. <span>I build a brand’s tomorrow from people’s reality.</span>']],
+    ['.kicker', ['Data is abundant. Meaning is scarce.']],
+    ['.hero .lede', ['WAI! is a social anthropology practice. In the age of AI, I bring <b>human intelligence</b> to the brand’s table: the ability to read culture from the inside. In every kind of qualitative research, I break the cliché, find new meaning and turn it into the brand’s next move.']],
+    ['.frame', ['<span>Cliché</span><i>→</i><span>Question</span><i>→</i><b>New meaning</b>']],
+    ['.cta-row a', ['Let’s talk about your project', 'The anthropology difference']],
+    ['.photo-band .credit', ['Photo: Mihaïl Zablodsky / Unsplash']],
+    ['#mesele .eyebrow', ['Perspective']],
+    ['#mesele h2', ['Culture lives in everyday moments.']],
+    ['#mesele .lede', ['People speak through what they live as much as through what they say: in the order of a kitchen, in a morning ritual, in a brief pause in front of a shelf. I go after the moments everyone sees but no one notices. That is where the antidote to the ordinary hides.']],
+    ['#mesele .note', ['Every dot is a person. Up close, a crowd. From afar, a culture.']],
+    ['#yuzler .eyebrow', ['From the field']],
+    ['#yuzler h2', ['Insight begins with a facial expression.']],
+    ['#yuzler .lede', ['A laugh, a doubt, a moment’s hesitation. I look closely at human moments, place them within the wider picture of culture and translate them into the brand’s language.']],
+    ['.face figcaption', ['Joy', 'Doubt', 'Calm', 'Curiosity', 'Shyness', 'Attention', 'Caution', 'Delight', 'Warmth'].map((w, i) => `<span>Code 0${i + 1}</span><b>${w}</b>`)],
+    ['.face-tile p', ['Up close, a crowd. From afar, a culture.']],
+    ['#fark .eyebrow', ['The anthropology difference']],
+    ['#fark h2', ['A deeper lens on every study.']],
+    ['#fark .lede', ['Ethnography, home visits, in-depth interviews or focus groups. Whatever the method, social anthropology brings four things to research.']],
+    ['.values > div', [
+      '<h3>Context</h3><p>I never look at a person in isolation. I understand them together with their home, family, surroundings and rituals.</p>',
+      '<h3>Participation</h3><p>I observe in the field by taking part. People speak in their own spaces, in their own words.</p>',
+      '<h3>Meaning</h3><p>Through semiotics, I read and unpack the cultural codes beneath what is said and done.</p>',
+      '<h3>Direction</h3><p>I turn insight into a concrete step the brand can take: its next decision.</p>']],
+    ['.twin .x p', ['Every kind of qualitative research. With the depth of anthropology.']],
+    ['.semio-wrap > p', ['<b>Semiotics is my magnifying glass.</b> I break an innovation space down into its most basic parts: content, colour, texture, aroma, taste, format. Then I look at how these parts shift in neighbouring fields and carry fresh meaning into the brand’s territory.']],
+    ['.semio figcaption', ['Cliché', 'Question', 'New meaning']],
+    ['#ne-yapiyorum .eyebrow', ['What I do']],
+    ['#ne-yapiyorum h2', ['Every kind of qualitative research a brand needs.']],
+    ['#ne-yapiyorum .lede', ['On every project you work directly with me. We frame the question together; I go into the field myself and do the analysis and the presentation myself.']],
+    ['.card', [
+      '<span class="tag">In people’s own spaces</span><h3>Ethnography</h3><p>Reading everyday life from the inside through home visits, shop-alongs and participant observation.</p>',
+      '<span class="tag">One-to-one and in groups</span><h3>Interviews</h3><p>In-depth interviews and focus groups: conversations built on an anthropological framing that keep going deeper.</p>',
+      '<span class="tag">Unlocking codes</span><h3>Cultural analysis</h3><p>Decoding the meanings a category, a language or an image carries, through semiotic and cultural analysis.</p>',
+      '<span class="tag">Discourse and claims</span><h3>Brand &amp; communication</h3><p>Understanding how a brand claim resonates in culture, and guiding decisions on discourse, naming and packaging.</p>',
+      '<span class="tag">Reading change</span><h3>Cultural context</h3><p>Understanding the cultural shifts and trends around a field and connecting them to the brand’s present.</p>',
+      '<span class="tag">From culture to opportunity</span><h3>Innovation</h3><p>Starting points and product ideas born from people’s reality, and workshops run together with the brand.</p>']],
+    ['.punch', ['What matters to me is not only what we do, but <em>how we do it.</em>']],
+    ['#yol .eyebrow', ['How I work']],
+    ['#yol h2', ['From question to field, from field to decision.']],
+    ['.steps li', [
+      '<h3>We frame the question</h3><p>Together we clarify which decision the research will inform.</p>',
+      '<h3>We go to people</h3><span class="flag">The heart of it</span><p>At home, on the street, at the table: we meet people in their own settings.</p>',
+      '<h3>We decode meaning</h3><p>We interpret what we see through cultural analysis and semiotics.</p>',
+      '<h3>We bring it to the brand</h3><p>We share the insight with the team and turn it into actionable steps.</p>']],
+    ['.motto', ['IT STARTS ON THE STREET · DEEPENS IN PEOPLE · PAYS OFF IN THE BRAND’S NEXT STEP']],
+    ['.field .credit', ['Photo: Filipp Romanovski / Unsplash']],
+    ['.field-panel p', ['Everyday moments, a brand’s tomorrow.']],
+    ['.field-panel small', ['A craftsman’s workbench, a kitchen shelf, a morning ritual. Understanding people runs through their everyday world.']],
+    ['.close .big', ['<span>It starts on the street.</span><span>It deepens in people.</span><span>It pays off in the brand.</span>']],
+    ['.who span', ['Social Anthropologist · Founder, WAI!']],
+    ['#copy', ['Copy email']],
+    ['.credits-lead', ['Photos under the Unsplash License:']],
+    ['footer .meta span:first-child', ['From lived insight to the future.']],
+  ];
+  const EN_ATTR = [
+    ['.nav .wm', 'aria-label', ['WAI! home']],
+    ['.nav nav', 'aria-label', ['Main menu']],
+    ['.frame', 'aria-label', ['From cliché to question, from question to new meaning']],
+    ['.photo-band', 'aria-label', ['Close-up portrait of two people laughing']],
+    ['.photo-band img', 'alt', ['Black-and-white close-up: a young woman laughing next to a child looking at the camera']],
+    ['#dots', 'aria-label', ['An i and an exclamation mark made of dots; each dot stands for a person']],
+    ['.face img', 'alt', [
+      'A woman laughing, her hair blown across her face',
+      'A child raising an eyebrow with a doubtful look',
+      'An elderly woman with closed eyes and a calm face',
+      'An elderly man in a flat cap and suit looking at the camera',
+      'A woman with her head bowed, smiling shyly',
+      'A girl with messy hair looking intently at the camera',
+      'A middle-aged man squinting with a cautious look',
+      'A young woman squinting with a wide grin',
+      'An elderly man with a white beard smiling warmly']],
+    ['.field', 'aria-label', ['A moment from the field']],
+    ['.field img', 'alt', ['A grey-bearded craftsman in a dim workshop, head bowed, focused on his work']],
+  ];
+  const TR = new Map();
+  const ring = document.querySelector('.badge textPath');
+  const RING = { tr: ring.textContent, en: 'WHAT AN INSIGHT · A SOCIAL ANTHROPOLOGY PRACTICE · ' };
+  EN.forEach(([sel]) => document.querySelectorAll(sel).forEach(el => TR.has(el) || TR.set(el, el.innerHTML)));
+  const TR_ATTR = new Map();
+  EN_ATTR.forEach(([sel, attr]) => document.querySelectorAll(sel).forEach(el => TR_ATTR.set(el.tagName + attr + sel + [...document.querySelectorAll(sel)].indexOf(el), el.getAttribute(attr))));
+  let lang = 'tr';
+
+  function setLang(next) {
+    lang = next;
+    EN.forEach(([sel, list]) => document.querySelectorAll(sel).forEach((el, i) => {
+      el.innerHTML = lang === 'en' ? (list[i] ?? TR.get(el)) : TR.get(el);
+    }));
+    EN_ATTR.forEach(([sel, attr, list]) => document.querySelectorAll(sel).forEach((el, i) => {
+      el.setAttribute(attr, lang === 'en' ? (list[i] ?? list[0]) : TR_ATTR.get(el.tagName + attr + sel + i));
+    }));
+    ring.textContent = RING[lang];
+    document.documentElement.lang = lang;
+    document.querySelector('main').lang = lang;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('wai-lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem('wai-lang'); } catch (e) {}
+  const initial = saved || ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+  if (initial === 'en') setLang('en');
+
+  // Kopyala
+  const btn = document.getElementById('copy');
+  const mail = document.getElementById('mail');
+  const COPY = { tr: ['E-postayı kopyala', 'Kopyalandı', 'Seçildi, kopyalayın'], en: ['Copy email', 'Copied', 'Selected, copy it'] };
+  btn.addEventListener('click', () => {
+    const done = () => { btn.textContent = COPY[lang][1]; setTimeout(() => btn.textContent = COPY[lang][0], 1800); };
+    const select = () => { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = COPY[lang][2]; };
+    try { navigator.clipboard.writeText(mail.textContent).then(done, select); } catch (e) { select(); }
+  });
+
+  // "Her nokta bir insan": i! glifini noktalarla çiz
+  const cv = document.getElementById('dots');
+  const ctx = cv.getContext('2d');
+  const shape = new Path2D('M0 0h51v32H0zM10 44h31l10 108H0zM69 0h51l-9 108H78zM69 119h51v33H69z');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pts = [], W = 0, H = 0;
+
+  function build() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const step = 4; // glif birimi
+    const s = W / 120;
+    pts = [];
+    for (let y = 2; y < 152; y += step) for (let x = 2; x < 120; x += step) {
+      if (isIn(x, y))
+        pts.push({ x: x * s, y: y * s, p: Math.random() < .07, t: Math.random() * 6.28 });
+    }
+  }
+  // Path2D testi ölçeksiz koordinatta yapılır
+  function isIn(x, y) { ctx.save(); ctx.setTransform(1,0,0,1,0,0); const v = ctx.isPointInPath(shape, x, y); ctx.restore(); return v; }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, W, H);
+    const rad = Math.max(1.2, W / 120 * 1.35);
+    for (const d of pts) {
+      const tw = reduce ? 1 : (Math.sin(time / 900 + d.t) + 1) / 2;
+      ctx.fillStyle = d.p ? (tw > .5 ? '#FFA0AC' : '#E5FD76') : '#E5FD76';
+      ctx.globalAlpha = d.p ? 1 : .55 + .45 * (reduce ? 1 : (Math.sin(time / 2400 + d.t) + 1) / 2);
+      ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  build(); draw(0);
+  if (!reduce) requestAnimationFrame(draw);
+  addEventListener('resize', () => { build(); if (reduce) draw(0); });
+})();
+</script>
+</body>
+</html>
