@@ -309,8 +309,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Fotoğraf bantları ---------- */
 .photo-band { position: relative; background: var(--black); overflow: hidden; }
-.photo-band img { display: block; width: 100%; height: clamp(360px, 62vw, 760px); object-fit: cover; object-position: 50% 55%; filter: grayscale(1) contrast(1.08); }
-.photo-band .overlay { position: absolute; inset: auto 0 0 0; padding-block: 0 clamp(20px, 3vw, 40px); }
+.photo-band img { display: block; width: 100%; height: clamp(360px, 62vw, 760px); object-fit: cover; object-position: 50% 60%; filter: grayscale(1) contrast(1.08); }
+.photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 35%, transparent 60%); pointer-events: none; }
+.photo-band .overlay { position: absolute; inset: auto 0 0 0; z-index: 1; padding-block: 0 clamp(20px, 3vw, 40px); }
 .photo-band .brand-logo { width: clamp(200px, 42vw, 560px); height: auto; object-fit: contain; filter: none; }
 .credit { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 14px; font: 500 10px/1 var(--f-mono); letter-spacing: .08em; color: var(--paper); opacity: .7; text-decoration: none; }
 
@@ -368,7 +369,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <meta property="og:url" content="https://www.whataninsight.com/">
 <meta property="og:title" content="WAI! What An Insight">
 <meta property="og:description" content="Veri bol. Anlam kıt. WAI! bir sosyal antropoloji pratiği: her türlü kalitatif araştırma, antropolojinin derinliğiyle.">
-<meta property="og:image" content="https://www.whataninsight.com/cay-wide.jpg">
+<meta property="og:image" content="https://www.whataninsight.com/cay2-wide.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.whataninsight.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -437,9 +438,9 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <section class="photo-band" aria-label="İki kişi bir masada çay içiyor">
-    <img src="cay-wide.jpg" alt="Siyah beyaz yakın plan: tahta bir masada iki kişinin elleri, ince belli bardaklarda çay karıştırıyorlar" width="2000" height="1172" fetchpriority="high">
-    <a class="credit" href="https://unsplash.com/photos/YcBNgEF-wcY" target="_blank" rel="noopener">Foto: Zeynep S / Unsplash</a>
+  <section class="photo-band" aria-label="Bir kafede masada ince belli bardakta çay">
+    <img src="cay2-wide.jpg" alt="Siyah beyaz yakın plan: kafede bir masada ince belli bardakta çay, arkada bulanık insanlar" width="2000" height="1333" fetchpriority="high">
+    <a class="credit" href="https://unsplash.com/photos/gcLiLh2b05s" target="_blank" rel="noopener">Foto: Takenori Okada / Unsplash</a>
     <div class="overlay">
       <div class="wrap">
         <img class="brand-logo" src="logo-lime.png" alt="WAI! What An Insight" width="1517" height="802">
@@ -678,7 +679,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <footer>
   <div class="wrap">
     <img class="brand-logo" src="logo-black.png" alt="WAI! What An Insight" width="1517" height="802" loading="lazy">
-    <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/YcBNgEF-wcY" target="_blank" rel="noopener">Zeynep S</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
+    <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/gcLiLh2b05s" target="_blank" rel="noopener">Takenori Okada</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
     <div class="meta"><span>Yaşam içgörüsünden geleceğe.</span><span>www.whataninsight.com</span><span>© 2026 WAI!</span></div>
   </div>
 </footer>
@@ -695,7 +696,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     ['.hero .lede', ['WAI! is a social anthropology practice. In the age of AI, I bring <b>human intelligence</b> to the brand’s table: the ability to read culture from the inside. In every kind of qualitative research, I break the cliché, find new meaning and turn it into the brand’s next move.']],
     ['.frame', ['<span>Cliché</span><i>→</i><span>Question</span><i>→</i><b>New meaning</b>']],
     ['.cta-row a', ['Let’s talk about your project', 'The anthropology difference']],
-    ['.photo-band .credit', ['Photo: Zeynep S / Unsplash']],
+    ['.photo-band .credit', ['Photo: Takenori Okada / Unsplash']],
     ['#mesele .eyebrow', ['Perspective']],
     ['#mesele h2', ['Culture lives in everyday moments.']],
     ['#mesele .lede', ['People speak through what they live as much as through what they say: in the order of a kitchen, in a morning ritual, in a brief pause in front of a shelf. I go after the moments everyone sees but no one notices. That is where the antidote to the ordinary hides.']],
@@ -765,8 +766,8 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     ['.nav .wm', 'aria-label', ['WAI! home']],
     ['.nav nav', 'aria-label', ['Main menu']],
     ['.frame', 'aria-label', ['From cliché to question, from question to new meaning']],
-    ['.photo-band', 'aria-label', ['Two people having tea at a table']],
-    ['.photo-band img', 'alt', ['Black-and-white close-up: two people’s hands at a wooden table, stirring tea in tulip glasses']],
+    ['.photo-band', 'aria-label', ['A glass of tea on a café table']],
+    ['.photo-band img', 'alt', ['Black-and-white close-up: a tulip glass of tea on a café table, people blurred behind']],
     ['.lens-diagram', 'aria-label', ['A cycle with culture at its centre: identity, community and belief systems feed one another']],
     ['#dots', 'aria-label', ['An i and an exclamation mark made of dots; each dot stands for a person']],
     ['.face img', 'alt', [
