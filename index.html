@@ -305,6 +305,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .mail code { font: 500 clamp(15px, 1.8vw, 20px)/1.2 var(--f-mono); color: var(--paper); user-select: all; padding: 14px 0; word-break: break-all; }
 .mail .btn { color: var(--lime); }
+.mail .ig-link { text-transform: none; }
+footer .meta a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
 
 /* ---------- Fotoğraf bantları ---------- */
@@ -671,6 +673,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="mail">
           <code id="mail">evrim.gurur@whataninsight.com</code>
           <button class="btn btn--ghost" id="copy" type="button">E-postayı kopyala</button>
+          <a class="btn btn--ghost ig-link" href="https://www.instagram.com/whataninsight.co/" target="_blank" rel="noopener">Instagram · @whataninsight.co</a>
         </div>
       </div>
     </div>
@@ -681,7 +684,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <img class="brand-logo" src="logo-black.png" alt="WAI! What An Insight" width="1517" height="802" loading="lazy">
     <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/gcLiLh2b05s" target="_blank" rel="noopener">Takenori Okada</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
-    <div class="meta"><span>Yaşam içgörüsünden geleceğe.</span><span>www.whataninsight.com</span><span>© 2026 WAI!</span></div>
+    <div class="meta"><span>Yaşam içgörüsünden geleceğe.</span><span>www.whataninsight.com · <a href="https://www.instagram.com/whataninsight.co/" target="_blank" rel="noopener">Instagram @whataninsight.co</a></span><span>© 2026 WAI!</span></div>
   </div>
 </footer>
 
