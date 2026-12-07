@@ -163,6 +163,47 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dots { width: 100%; max-width: 380px; aspect-ratio: 120 / 152; justify-self: center; display: block; }
 @media (max-width: 860px) { .problem .wrap { grid-template-columns: 1fr; } .dots { max-width: 220px; } }
 
+/* ---------- Lens: kimlik / topluluk / inanç (lime) ---------- */
+.band--lime { background: var(--lime); color: var(--black); }
+.lens .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.lens-copy { display: grid; gap: 28px; min-width: 0; }
+.lens-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
+.lens-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-top: 2px solid var(--black); }
+.lens-list li:last-child { border-bottom: 2px solid var(--black); }
+.lens-list .dotnode { width: 30px; height: 30px; grid-row: span 3; margin-top: 2px; }
+.lens-list h3 { font: 900 clamp(20px, 2vw, 26px)/1.05 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
+.lens-list p { font-size: 17px; line-height: 1.5; }
+.lens-list small { font: 500 12px/1.6 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.lens .punch { font: 700 clamp(18px, 1.6vw, 22px)/1.45 var(--f-body); max-width: 52ch; }
+.sowhat { grid-column: 1 / -1; display: grid; gap: clamp(28px, 3vw, 40px); background: var(--black); color: var(--paper); padding: clamp(28px, 4vw, 56px); margin-top: clamp(16px, 3vw, 40px); }
+.sowhat .eyebrow { color: var(--lime); }
+.sowhat-head { display: grid; gap: 18px; max-width: 760px; }
+.sw-title { font: 900 clamp(26px, 3.2vw, 44px)/1.02 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: var(--lime); }
+.sw-lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+.sw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: #333; border: 2px solid #333; }
+.sw-grid article { background: var(--black); padding: clamp(20px, 2.4vw, 32px); display: grid; align-content: start; gap: 12px; }
+.sw-grid .dotnode { width: 48px; height: 48px; --dot: var(--lime); --hi: var(--pink); }
+.sw-tag { font: 500 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.sw-grid h4 { font: 700 clamp(19px, 1.6vw, 22px)/1.3 var(--f-body); }
+.sw-grid p { font-size: 16px; line-height: 1.55; color: #cfcfcf; }
+.sw-grid small { font: 500 11.5px/1.6 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lime); border-top: 1px solid #333; padding-top: 12px; margin-top: 4px; }
+.sowhat .punch { color: var(--lime); }
+@media (max-width: 900px) { .sw-grid { grid-template-columns: 1fr; } }
+.lens-diagram { width: 100%; max-width: 520px; justify-self: center; display: block; overflow: visible; }
+.lens-diagram .shape { fill: var(--black); }
+.lens-diagram .lbl { font: 900 18px/1 var(--f-display); letter-spacing: -.02em; fill: var(--black); text-anchor: middle; text-transform: uppercase; }
+.lens-diagram .core { font: 900 36px/1 var(--f-display); letter-spacing: -.04em; fill: var(--black); text-anchor: middle; }
+.lens-diagram .flow { fill: none; stroke: var(--black); stroke-width: 2.5; stroke-dasharray: 7 7; animation: lens-flow 1.6s linear infinite; }
+@keyframes lens-flow { to { stroke-dashoffset: -28; } }
+.dotnode { overflow: visible; --dot: var(--black); --hi: var(--blue); }
+.dotnode circle, .core-dots circle { fill: var(--dot, var(--black)); }
+.dotnode .dt, .core-dots .dt { animation: dot-tw 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.dotnode .pk, .core-dots .pk { animation: dot-pk 2.4s steps(1) infinite; animation-delay: var(--d, 0s); }
+@keyframes dot-tw { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes dot-pk { 0%, 100% { fill: var(--hi, var(--blue)); } 50% { fill: var(--dot, var(--black)); } }
+@media (prefers-reduced-motion: reduce) { .lens-diagram .flow, .dotnode circle, .core-dots circle { animation: none; } }
+@media (max-width: 900px) { .lens .wrap { grid-template-columns: 1fr; } .lens-diagram { max-width: 400px; order: -1; } }
+
 /* ---------- Fark (black) ---------- */
 .diff .wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
 .diff-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
@@ -268,7 +309,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Fotoğraf bantları ---------- */
 .photo-band { position: relative; background: var(--black); overflow: hidden; }
-.photo-band img { display: block; width: 100%; height: clamp(360px, 62vw, 760px); object-fit: cover; object-position: 40% 30%; filter: grayscale(1) contrast(1.08); }
+.photo-band img { display: block; width: 100%; height: clamp(360px, 62vw, 760px); object-fit: cover; object-position: 50% 55%; filter: grayscale(1) contrast(1.08); }
 .photo-band .overlay { position: absolute; inset: auto 0 0 0; padding-block: 0 clamp(20px, 3vw, 40px); }
 .photo-band .brand-logo { width: clamp(200px, 42vw, 560px); height: auto; object-fit: contain; filter: none; }
 .credit { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 14px; font: 500 10px/1 var(--f-mono); letter-spacing: .08em; color: var(--paper); opacity: .7; text-decoration: none; }
@@ -327,7 +368,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <meta property="og:url" content="https://www.whataninsight.com/">
 <meta property="og:title" content="WAI! What An Insight">
 <meta property="og:description" content="Veri bol. Anlam kıt. WAI! bir sosyal antropoloji pratiği: her türlü kalitatif araştırma, antropolojinin derinliğiyle.">
-<meta property="og:image" content="https://www.whataninsight.com/laugh-wide.jpg">
+<meta property="og:image" content="https://www.whataninsight.com/cay-wide.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.whataninsight.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -396,9 +437,9 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <section class="photo-band" aria-label="Kahkaha atan iki kişinin yakın plan portresi">
-    <img src="laugh-wide.jpg" alt="Siyah beyaz yakın plan: kahkaha atan genç bir kadın ve yanında kameraya bakan bir çocuk" width="1800" height="1100" fetchpriority="high">
-    <a class="credit" href="https://unsplash.com/photos/OLpMquhFVYU" target="_blank" rel="noopener">Foto: Mihaïl Zablodsky / Unsplash</a>
+  <section class="photo-band" aria-label="İki kişi bir masada çay içiyor">
+    <img src="cay-wide.jpg" alt="Siyah beyaz yakın plan: tahta bir masada iki kişinin elleri, ince belli bardaklarda çay karıştırıyorlar" width="2000" height="1172" fetchpriority="high">
+    <a class="credit" href="https://unsplash.com/photos/YcBNgEF-wcY" target="_blank" rel="noopener">Foto: Zeynep S / Unsplash</a>
     <div class="overlay">
       <div class="wrap">
         <img class="brand-logo" src="logo-lime.png" alt="WAI! What An Insight" width="1517" height="802">
@@ -417,6 +458,52 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p class="note">Her nokta bir insan. Yakından kalabalık, uzaktan kültür.</p>
       </div>
       <canvas class="dots" id="dots" role="img" aria-label="Noktalardan oluşan i ve ünlem işareti; her nokta bir insanı temsil ediyor"></canvas>
+    </div>
+  </section>
+
+  <!-- MERCEK: kimlik / topluluk / inanç -->
+  <section id="mercek" class="band band--lime lens">
+    <div class="wrap">
+      <div class="lens-copy">
+        <p class="eyebrow">Nasıl okurum</p>
+        <h2>Kültürü üç yerden okurum.</h2>
+        <p class="lede">Kültür, gündelik hayatın yazılı olmayan kurallarıdır. Her araştırmada insanı üç soruyla izlerim: Kendini nasıl anlatıyor, kime ait hissediyor, neye inanıyor? Üçü birbirini besler; kesiştikleri yerde kültür görünür olur.</p>
+        <ul class="lens-list">
+          <li><svg class="dotnode" data-dots="k" viewBox="0 0 154 154" aria-hidden="true"></svg><h3>Kimlik</h3><p>Kendini nasıl görüyor, dünyaya nasıl gösteriyor?</p><small>Kendini ifade · Başkalarının gözü · Üslup kodları</small></li>
+          <li><svg class="dotnode" data-dots="t" viewBox="0 0 154 154" aria-hidden="true"></svg><h3>Topluluk</h3><p>Kime ait hissediyor, kimlerle bağ kuruyor?</p><small>Aidiyet · Dayanışma · Ortak normlar</small></li>
+          <li><svg class="dotnode" data-dots="i" viewBox="0 0 154 154" aria-hidden="true"></svg><h3>İnanç sistemleri</h3><p>Neyi doğru, değerli ve anlamlı buluyor?</p><small>Değerler · Dünya görüşü · Ahlak</small></li>
+        </ul>
+      </div>
+      <svg class="lens-diagram" viewBox="0 0 560 540" role="img" aria-label="Ortasında kültür yazan döngü: kimlik, topluluk ve inanç sistemleri birbirini besliyor">
+        <defs>
+          <marker id="lens-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="none" stroke="#000" stroke-width="2"/></marker>
+</defs>
+        <path class="flow" d="M188 104 C 140 134, 114 220, 120 296" marker-start="url(#lens-arrow)" marker-end="url(#lens-arrow)"/>
+        <path class="flow" d="M372 104 C 420 134, 446 220, 440 296" marker-start="url(#lens-arrow)" marker-end="url(#lens-arrow)"/>
+        <path class="flow" d="M216 430 C 262 460, 298 460, 344 430" marker-start="url(#lens-arrow)" marker-end="url(#lens-arrow)"/>
+        <svg class="dotnode" data-dots="k" x="203" y="18" width="154" height="154" viewBox="0 0 154 154"></svg>
+        <svg class="dotnode" data-dots="i" x="47" y="326" width="154" height="154" viewBox="0 0 154 154"></svg>
+        <svg class="dotnode" data-dots="t" x="359" y="326" width="154" height="154" viewBox="0 0 154 154"></svg>
+        <text class="lbl lens-k" x="280" y="208">Kimlik</text>
+        <text class="lbl lens-i" x="124" y="518">İnanç sistemleri</text>
+        <text class="lbl lens-t" x="436" y="518">Topluluk</text>
+        <text class="core lens-c" x="280" y="278">KÜLTÜR</text>
+        <g class="core-dots"><circle class="dt" cx="262" cy="300" r="5"/><circle class="pk" cx="280" cy="300" r="5"/><circle class="dt" cx="298" cy="300" r="5"/></g>
+      </svg>
+
+      <div class="sowhat">
+        <div class="sowhat-head">
+          <p class="eyebrow">İş antropolojisi</p>
+          <h3 class="sw-title">Peki markanız için ne anlama geliyor?</h3>
+          <p class="sw-lede">Kültürü okumak kendi başına bir amaç değil. İş antropolojisi, sahada gördüğümüzü markanın kararlarına bağlar. Her mercek markaya somut bir soru ve izlenecek bir yön verir.</p>
+        </div>
+        <div class="sw-grid">
+          <article><svg class="dotnode" data-dots="k" viewBox="0 0 154 154" aria-hidden="true"></svg><span class="sw-tag">Kimlik</span><h4>Markanız insanların kendini anlatma biçimine yer açıyor mu?</h4><p>İnsanların kendini ifade ederken kullandığı kodları tanıyın. Ürünü, dili ve görselliği bu kodlarla konuşacak şekilde kurun.</p><small>Konumlandırma · Marka dili · Ürün ve ambalaj</small></article>
+          <article><svg class="dotnode" data-dots="t" viewBox="0 0 154 154" aria-hidden="true"></svg><span class="sw-tag">Topluluk</span><h4>Markanız hangi “biz”in parçası?</h4><p>İnsanların ait hissettiği çevreleri ve ortak ritüellerini bulun. Markayı bu bağların içinde doğal bir yere yerleştirin.</p><small>Hedef kitle · Deneyim · İletişim kanalları</small></article>
+          <article><svg class="dotnode" data-dots="i" viewBox="0 0 154 154" aria-hidden="true"></svg><span class="sw-tag">İnanç sistemleri</span><h4>Markanız insanların değerleriyle aynı yöne mi bakıyor?</h4><p>Değerlerin nereye kaydığını erken görün. Vaadinizi bu değerlerle tutarlı ve inandırıcı kılın.</p><small>Marka vaadi · İnovasyon fırsatları · Uzun vadeli yön</small></article>
+        </div>
+        <p class="punch">Üçünün kesiştiği yerde içgörü durur: insanın hayatında gerçek bir karşılığı olan ve markanın sahiplenebileceği bir fikir.</p>
+      </div>
     </div>
   </section>
 
@@ -591,7 +678,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <footer>
   <div class="wrap">
     <img class="brand-logo" src="logo-black.png" alt="WAI! What An Insight" width="1517" height="802" loading="lazy">
-    <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/OLpMquhFVYU" target="_blank" rel="noopener">Mihaïl Zablodsky</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
+    <p class="credits"><span class="credits-lead">Fotoğraflar Unsplash lisansıyla:</span> <a href="https://unsplash.com/photos/YcBNgEF-wcY" target="_blank" rel="noopener">Zeynep S</a>, <a href="https://unsplash.com/photos/yNz1S-Ua-Mc" target="_blank" rel="noopener">Alexander Krivitskiy</a>, <a href="https://unsplash.com/photos/9aR_C2KpB_Y" target="_blank" rel="noopener">Leroy Skalstad</a>, <a href="https://unsplash.com/photos/A6O7pgc7vHg" target="_blank" rel="noopener">Danie Franco</a>, <a href="https://unsplash.com/photos/QwSqWmogVfQ" target="_blank" rel="noopener">Rıdvan Akgün</a>, <a href="https://unsplash.com/photos/nZIGqNuZqQ4" target="_blank" rel="noopener">Mehrpouya H</a>, <a href="https://unsplash.com/photos/YTzW_oMINto" target="_blank" rel="noopener">Shahariar Nerov</a>, <a href="https://unsplash.com/photos/hY_rHL0m8qs" target="_blank" rel="noopener">Emir Eğricesu</a>, <a href="https://unsplash.com/photos/MCNXyagO7Gc" target="_blank" rel="noopener">Kamyar Ghalamchi</a>, <a href="https://unsplash.com/photos/YNuqCjUHits" target="_blank" rel="noopener">Thilina Alagiyawanna</a>, <a href="https://unsplash.com/photos/jxGfYAJDkPg" target="_blank" rel="noopener">Filipp Romanovski</a>.</p>
     <div class="meta"><span>Yaşam içgörüsünden geleceğe.</span><span>www.whataninsight.com</span><span>© 2026 WAI!</span></div>
   </div>
 </footer>
@@ -608,12 +695,29 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     ['.hero .lede', ['WAI! is a social anthropology practice. In the age of AI, I bring <b>human intelligence</b> to the brand’s table: the ability to read culture from the inside. In every kind of qualitative research, I break the cliché, find new meaning and turn it into the brand’s next move.']],
     ['.frame', ['<span>Cliché</span><i>→</i><span>Question</span><i>→</i><b>New meaning</b>']],
     ['.cta-row a', ['Let’s talk about your project', 'The anthropology difference']],
-    ['.photo-band .credit', ['Photo: Mihaïl Zablodsky / Unsplash']],
+    ['.photo-band .credit', ['Photo: Zeynep S / Unsplash']],
     ['#mesele .eyebrow', ['Perspective']],
     ['#mesele h2', ['Culture lives in everyday moments.']],
     ['#mesele .lede', ['People speak through what they live as much as through what they say: in the order of a kitchen, in a morning ritual, in a brief pause in front of a shelf. I go after the moments everyone sees but no one notices. That is where the antidote to the ordinary hides.']],
     ['#mesele .note', ['Every dot is a person. Up close, a crowd. From afar, a culture.']],
     ['#yuzler .eyebrow', ['From the field']],
+    ['#mercek .eyebrow', ['How I read', 'Business anthropology']],
+    ['#mercek h2', ['I read culture from three places.']],
+    ['#mercek .lede', ['Culture is the unwritten rules of everyday life. In every study I follow people through three questions: How do they tell who they are, where do they feel they belong, what do they believe in? The three feed each other; where they meet, culture becomes visible.']],
+    ['.lens-list h3', ['Identity', 'Community', 'Belief systems']],
+    ['.lens-list p', ['How do they see themselves, and how do they show it to the world?', 'Where do they feel they belong, and who do they bond with?', 'What do they hold to be right, valuable and meaningful?']],
+    ['.lens-list small', ['Self-expression · How others see them · Codes of style', 'Belonging · Support · Shared norms', 'Values · Worldview · Morals']],
+    ['.sw-title', ['So what does it mean for your brand?']],
+    ['.sw-lede', ['Reading culture is not an end in itself. Business anthropology connects what we see in the field to the brand’s decisions. Each lens gives the brand a concrete question and a direction to follow.']],
+    ['.sw-tag', ['Identity', 'Community', 'Belief systems']],
+    ['.sw-grid h4', ['Does your brand make room for the way people tell who they are?', 'Which “us” is your brand part of?', 'Is your brand facing the same way as people’s values?']],
+    ['.sw-grid p', ['Learn the codes people use to express themselves. Build the product, the language and the visuals to speak in those codes.', 'Find the circles people feel they belong to and the rituals they share. Give the brand a natural place inside those bonds.', 'See early where values are shifting. Make your promise consistent with those values, and believable.']],
+    ['.sw-grid small', ['Positioning · Brand language · Product and packaging', 'Audience · Experience · Channels', 'Brand promise · Innovation opportunities · Long-term direction']],
+    ['#mercek .punch', ['Where the three meet, insight lives: an idea with a real place in people’s lives that the brand can own.']],
+    ['.lens-k', ['Identity']],
+    ['.lens-t', ['Community']],
+    ['.lens-i', ['Belief systems']],
+    ['.lens-c', ['CULTURE']],
     ['#yuzler h2', ['Insight begins with a facial expression.']],
     ['#yuzler .lede', ['A laugh, a doubt, a moment’s hesitation. I look closely at human moments, place them within the wider picture of culture and translate them into the brand’s language.']],
     ['.face figcaption', ['Joy', 'Doubt', 'Calm', 'Curiosity', 'Shyness', 'Attention', 'Caution', 'Delight', 'Warmth'].map((w, i) => `<span>Code 0${i + 1}</span><b>${w}</b>`)],
@@ -639,7 +743,7 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
       '<span class="tag">Discourse and claims</span><h3>Brand &amp; communication</h3><p>Understanding how a brand claim resonates in culture, and guiding decisions on discourse, naming and packaging.</p>',
       '<span class="tag">Reading change</span><h3>Cultural context</h3><p>Understanding the cultural shifts and trends around a field and connecting them to the brand’s present.</p>',
       '<span class="tag">From culture to opportunity</span><h3>Innovation</h3><p>Starting points and product ideas born from people’s reality, and workshops run together with the brand.</p>']],
-    ['.punch', ['What matters to me is not only what we do, but <em>how we do it.</em>']],
+    ['.offer .punch', ['What matters to me is not only what we do, but <em>how we do it.</em>']],
     ['#yol .eyebrow', ['How I work']],
     ['#yol h2', ['From question to field, from field to decision.']],
     ['.steps li', [
@@ -661,8 +765,9 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     ['.nav .wm', 'aria-label', ['WAI! home']],
     ['.nav nav', 'aria-label', ['Main menu']],
     ['.frame', 'aria-label', ['From cliché to question, from question to new meaning']],
-    ['.photo-band', 'aria-label', ['Close-up portrait of two people laughing']],
-    ['.photo-band img', 'alt', ['Black-and-white close-up: a young woman laughing next to a child looking at the camera']],
+    ['.photo-band', 'aria-label', ['Two people having tea at a table']],
+    ['.photo-band img', 'alt', ['Black-and-white close-up: two people’s hands at a wooden table, stirring tea in tulip glasses']],
+    ['.lens-diagram', 'aria-label', ['A cycle with culture at its centre: identity, community and belief systems feed one another']],
     ['#dots', 'aria-label', ['An i and an exclamation mark made of dots; each dot stands for a person']],
     ['.face img', 'alt', [
       'A woman laughing, her hair blown across her face',
@@ -713,6 +818,20 @@ footer .meta { display: flex; flex-wrap: wrap; justify-content: space-between; g
     const done = () => { btn.textContent = COPY[lang][1]; setTimeout(() => btn.textContent = COPY[lang][0], 1800); };
     const select = () => { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = COPY[lang][2]; };
     try { navigator.clipboard.writeText(mail.textContent).then(done, select); } catch (e) { select(); }
+  });
+
+  // Kimlik / Topluluk / İnanç: her nokta bir insan
+  document.querySelectorAll('[data-dots]').forEach(svg => {
+    const NS = 'http://www.w3.org/2000/svg', k = svg.dataset.dots, P = i => 11 + i * 22;
+    const dot = (x, y, r, cls, d) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('class', cls); c.style.setProperty('--d', d + 's'); svg.appendChild(c); };
+    if (k === 'k') { // tek kişiden dışa yayılan dalga
+      for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const d = Math.hypot(i - 3, j - 3); dot(P(i), P(j), Math.max(1.8, 9.5 - d * 2), d ? 'dt' : 'pk', (d * .35).toFixed(2)); }
+    } else if (k === 't') { // birlikte nabız atan kümeler
+      const C = [[1.2, 1.3], [5, 1.5], [3, 5]];
+      for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const c = C.findIndex(([a, b]) => Math.hypot(i - a, j - b) < 1.5); if (c > -1) dot(P(i), P(j), 6, (i === 3 && j === 5) || (i === 1 && j === 1) || (i === 5 && j === 2) ? 'pk' : 'dt', c * .9); }
+    } else { // düzenli sıralar, üzerinden geçen dalga
+      for (let r = 0; r < 4; r++) for (let x = 0; x < 13; x++) dot(11 + x * 11, 11 + r * 44, 4, r === 1 && x === 9 ? 'pk' : 'dt', (x * .12 + r * .2).toFixed(2));
+    }
   });
 
   // "Her nokta bir insan": i! glifini noktalarla çiz
